@@ -156,6 +156,16 @@ Add it in **Settings → Plugins → plugin indexes** (or via the plugin-market 
 
 ## Install
 
+### From npm (recommended)
+
+```bash
+dsh plugin --profile desktop add dsh-scifi-compass
+```
+
+Package page: <https://www.npmjs.com/package/dsh-scifi-compass>
+
+Restart the desktop app afterwards.
+
 ### From a local checkout
 
 Clone the repository, then point `dsh plugin` at the **clone directory** (the folder containing

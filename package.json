@@ -1,7 +1,6 @@
 {
   "name": "dsh-scifi-compass",
   "version": "0.1.0",
-  "private": true,
   "type": "module",
   "description": "A live, session-driven chord-diagram background for the DeepSeek Harness Web GUI: six event sources, chord responses, idle spirograph cosmos, terminal feed.",
   "license": "PolyForm-Noncommercial-1.0.0",

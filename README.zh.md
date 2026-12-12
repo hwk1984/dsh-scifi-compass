@@ -111,6 +111,16 @@ https://raw.githubusercontent.com/hwk1984/dsh-scifi-compass/main/docs/plugin-ind
 
 ## 安装
 
+### 从 npm 安装（推荐）
+
+```bash
+dsh plugin --profile desktop add dsh-scifi-compass
+```
+
+包页面：<https://www.npmjs.com/package/dsh-scifi-compass>
+
+装完重启桌面端。
+
 ### 本地目录
 
 先把仓库克隆下来，再把 `dsh plugin` 指向**克隆下来的目录**（即含 `package.json` 与

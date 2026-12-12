@@ -17,3 +17,6 @@ Thumbs.db
 
 # packed releases / 打包产物
 *.tgz
+
+# local npm credentials
+.npmrc
