@@ -4,12 +4,20 @@
 
 **English** | [中文](./README.zh.md)
 
+[![npm version](https://img.shields.io/npm/v/dsh-scifi-compass.svg)](https://www.npmjs.com/package/dsh-scifi-compass)
+[![license](https://img.shields.io/badge/license-PolyForm%20Noncommercial%201.0.0-informational.svg)](./LICENSE)
+
 A live, session-driven **data compass** for the DeepSeek Harness (DSH) Web GUI.
 Six event sources sit on a ring, every tool call becomes a visible "input → output" chord, and while the
 session is idle the centre turns into a slowly drawn **spirograph cosmos**.
 
+> **⚠ Dark theme only, for now.** This plugin is designed for DSH's dark theme; light mode is **not yet
+> supported**. On a light theme the figure still draws, but contrast and glow are tuned for dark backgrounds.
+
 > **Noncommercial use is free; commercial licensing is reserved to the author.**
 > PolyForm Noncommercial 1.0.0 — see [License](#license--attribution).
+
+**Install:** `dsh plugin --profile desktop add dsh-scifi-compass` — [npm](https://www.npmjs.com/package/dsh-scifi-compass).
 
 ![Sci-Fi Data Compass in action](./docs/preview.gif)
 
@@ -193,7 +201,7 @@ DSH appends the package to `dsh.profile.bundles` itself. Restart the desktop app
 
 ```bash
 npm pack
-dsh plugin --profile desktop add "./dsh-scifi-compass-0.1.0.tgz"
+dsh plugin --profile desktop add "./dsh-scifi-compass-0.1.1.tgz"
 ```
 
 ### Uninstall

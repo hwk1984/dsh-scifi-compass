@@ -4,11 +4,19 @@
 
 [English](./README.md) | **中文**
 
+[![npm 版本](https://img.shields.io/npm/v/dsh-scifi-compass.svg)](https://www.npmjs.com/package/dsh-scifi-compass)
+[![许可](https://img.shields.io/badge/license-PolyForm%20Noncommercial%201.0.0-informational.svg)](./LICENSE)
+
 一个由**实时会话驱动**的**科幻数据罗盘**，运行在 DeepSeek Harness（DSH）Web GUI 上。
 六类事件源围成一圈，每一次工具调用都变成一条可见的「输入 → 输出」弦；会话安静时，
 圆心会缓缓画出**万花尺（内摆线）图形**，形成宇宙般的空间感。
 
+> **⚠ 目前仅支持暗色模式。** 本插件按 DSH 暗色主题调校，**浅色模式尚未开发**。浅色主题下图形仍会绘制，
+> 但对比度与辉光是按暗背景设计的，观感会明显变差。
+
 > **非商业用途免费；商业授权归作者所有。** PolyForm Noncommercial 1.0.0，详见文末「许可与署名」。
+
+**安装：** `dsh plugin --profile desktop add dsh-scifi-compass` —— [npm](https://www.npmjs.com/package/dsh-scifi-compass)。
 
 ![科幻数据罗盘运行画面](./docs/preview.gif)
 
@@ -148,7 +156,7 @@ DSH 会自己把包追加进 `dsh.profile.bundles`；之后重启桌面端。
 
 ```bash
 npm pack
-dsh plugin --profile desktop add "./dsh-scifi-compass-0.1.0.tgz"
+dsh plugin --profile desktop add "./dsh-scifi-compass-0.1.1.tgz"
 ```
 
 ### 卸载

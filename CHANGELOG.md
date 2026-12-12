@@ -3,6 +3,22 @@
 All notable changes to this project. Format follows [Keep a Changelog](https://keepachangelog.com/),
 versions follow [Semantic Versioning](https://semver.org/).
 
+## [0.1.1] — 2026-12-12
+
+Packaging and documentation only; the rendered visuals are unchanged. 仅打包与文档更新，画面无变化。
+
+### Added / 新增
+
+- **npm distribution** — `dsh plugin --profile desktop add dsh-scifi-compass`, published as
+  [`dsh-scifi-compass`](https://www.npmjs.com/package/dsh-scifi-compass). 增加 npm 安装方式。
+- **Dark-theme notice** at the top of both READMEs: the plugin is tuned for DSH's dark theme and light mode
+  is not yet supported. 中英文 README 开头新增「仅支持暗色模式」说明。
+
+### Changed / 变更
+
+- `package.json` no longer marked `private`, so the package can be published to a registry.
+- README status badges (npm version, license) and an install line above the fold.
+
 ## [0.1.0] — 2026-12-11
 
 First public release. 首个公开版本。
