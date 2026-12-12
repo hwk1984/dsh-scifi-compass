@@ -23,11 +23,11 @@
       "versions": [
         {
           "version": "0.1.0",
-          "publishTimestamp": 1797039039,
+          "publishTimestamp": 1797041427,
           "source": {
             "type": "git",
             "url": "https://github.com/hwk1984/dsh-scifi-compass",
-            "commit": "8c8eadb3b1b6b7808c4a4f67ab4338c87569ac33"
+            "commit": "bf796a770ccfc70a76c077ba7dad21546b0c615c"
           },
           "engines": {}
         }
