@@ -1,0 +1,54 @@
+{
+  "name": "dsh-scifi-compass",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A live, session-driven chord-diagram background for the DeepSeek Harness Web GUI: six event sources, chord responses, idle spirograph cosmos, terminal feed.",
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "core",
+    "cordis.patch.yml",
+    "LICENSE",
+    "LICENSE-POLYFORM.txt",
+    "NOTICE",
+    "README.md",
+    "README.zh.md",
+    "CHANGELOG.md"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hwk1984/dsh-scifi-compass.git"
+  },
+  "homepage": "https://github.com/hwk1984/dsh-scifi-compass#readme",
+  "bugs": {
+    "url": "https://github.com/hwk1984/dsh-scifi-compass/issues"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "background",
+    "canvas",
+    "chord-diagram",
+    "spirograph",
+    "hud"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-session"
+      ]
+    }
+  }
+}

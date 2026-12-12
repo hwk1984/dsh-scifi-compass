@@ -1,0 +1,56 @@
+# NOTICE
+
+**English** | [中文](#中文)
+
+## Project
+
+`dsh-scifi-compass` — **Sci-Fi Data Compass / 科幻数据罗盘** — a session-driven chord-diagram HUD for the
+DeepSeek Harness Web GUI.
+
+- Author and copyright holder: **hwk1984**
+- License: **PolyForm Noncommercial License 1.0.0** — noncommercial use is free; **commercial licensing
+  is reserved to the author**. Contact: <https://github.com/hwk1984/dsh-scifi-compass/issues>
+- Full terms: [`LICENSE`](./LICENSE), [`LICENSE-POLYFORM.txt`](./LICENSE-POLYFORM.txt)
+
+## Credits
+
+Inspirations:
+
+- chord diagrams (d3-chord, Circos)
+- spirograph toys (万花尺 / hypotrochoid curves)
+- the Matrix terminal aesthetic
+- sci-fi HUD conventions: uneven rhythm, additive glow, camera push-in, rim ticks
+- surveillance-camera motion (dart, pause, correct, settle)
+- **HALOFLUX by Ryder191 (RYDER CODE / Ms MAIKEBAIs CAT)** — <https://github.com/Ryder191/haloflux>
+
+## Assets
+
+The project ships no audio, images or fonts; everything on screen is drawn with the Canvas 2D API at
+runtime. The README cover is a recording of this project itself.
+
+---
+
+## 中文
+
+## 项目
+
+`dsh-scifi-compass` —— **科幻数据罗盘 / Sci-Fi Data Compass** —— 由实时会话驱动的弦图 HUD，运行在
+DeepSeek Harness Web GUI 上。
+
+- 作者与著作权人：**hwk1984**
+- 许可：**PolyForm Noncommercial License 1.0.0** —— 非商业用途免费，**商业授权归作者所有**。
+  联系入口：<https://github.com/hwk1984/dsh-scifi-compass/issues>
+- 完整条款：[`LICENSE`](./LICENSE)、[`LICENSE-POLYFORM.txt`](./LICENSE-POLYFORM.txt)
+
+## 灵感来源
+
+- 弦图（d3-chord、Circos）
+- 万花尺（内摆线）
+- 黑客帝国终端美学
+- 科幻 HUD 的常见手法：不均匀节奏、加色辉光、镜头推近、边缘刻度
+- 监控摄像机的运动（甩、停、修正、落定）
+- **HALOFLUX（作者 Ryder191，RYDER CODE / Ms MAIKEBAIs CAT）** — <https://github.com/Ryder191/haloflux>
+
+## 素材
+
+项目不分发任何音频、图片或字体；画面内容全部在运行时用 Canvas 2D 绘制。README 封面是本项目自身的录屏。

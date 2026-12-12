@@ -1,0 +1,37 @@
+{
+  "format": 1,
+  "title": { "en": "Sci-Fi Data Compass", "zh": "科幻数据罗盘", "ja": "SFデータコンパス" },
+  "description": {
+    "en": "A live, session-driven chord-diagram HUD for DeepSeek Harness.",
+    "zh": "由实时会话驱动的弦图 HUD，用于 DeepSeek Harness。"
+  },
+  "plugins": [
+    {
+      "name": "dsh-scifi-compass",
+      "title": { "en": "Sci-Fi Data Compass", "zh": "科幻数据罗盘" },
+      "description": {
+        "en": "Six event sources on a ring; every tool call becomes one visible input → output chord. Idle falls back to a spirograph cosmos drawn inside a sphere, with a Matrix-style terminal feed, spectrum windows and a scanning camera.",
+        "zh": "六类事件源围成一圈，每次工具调用都变成一条可见的「输入 → 输出」弦；待机时在球体内逐笔绘制万花尺图形，配黑客帝国风格字幕、频谱窗口与扫描式镜头。"
+      },
+      "author": "hwk1984",
+      "homepage": "https://github.com/hwk1984/dsh-scifi-compass",
+      "repository": { "url": "https://github.com/hwk1984/dsh-scifi-compass" },
+      "metadata": {
+        "keywords": ["dsh-plugin", "deepseek-harness", "chord-diagram", "spirograph", "hud", "canvas"],
+        "labels": []
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "publishTimestamp": 1797039039,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/hwk1984/dsh-scifi-compass",
+            "commit": "8c8eadb3b1b6b7808c4a4f67ab4338c87569ac33"
+          },
+          "engines": {}
+        }
+      ]
+    }
+  ]
+}

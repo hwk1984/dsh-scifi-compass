@@ -1,0 +1,140 @@
+<!doctype html>
+<!--
+  弦图模拟舞台：用 core/sim.js 造"真实节奏"的会话事件，静止环境下也能看动画。
+  参数：?bg=1 铺深色底｜?cam=0.5 推近倍率｜?glow=1
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sci-Fi Data Compass — simulation</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #08090b; overflow: hidden; }
+  canvas { display: block; width: 100vw; height: 100vh; }
+  #scan {
+    position: fixed; inset: 0; pointer-events: none; z-index: 2;
+    background: repeating-linear-gradient(0deg, rgba(0,0,0,.18) 0 1px, transparent 1px 3px);
+    opacity: .8;
+  }
+  #hud {
+    position: fixed; left: 14px; top: 14px; z-index: 3;
+    font: 11px/1.7 ui-monospace, Consolas, monospace;
+    color: rgba(207,210,216,.72); pointer-events: none; white-space: pre;
+    text-shadow: 0 0 8px rgba(0,0,0,.9);
+  }
+  #panel {
+    position: fixed; left: 14px; bottom: 14px; z-index: 4;
+    display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+    max-width: 640px; padding: 8px 10px; border-radius: 12px;
+    background: rgba(10,12,18,.72); border: 1px solid rgba(120,128,160,.28);
+    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    font: 11px/1 ui-monospace, Consolas, monospace; color: rgba(210,216,232,.86);
+  }
+  #panel button {
+    font: inherit; color: inherit; cursor: pointer; padding: 6px 9px;
+    border-radius: 8px; border: 1px solid rgba(140,148,180,.34);
+    background: rgba(28,32,44,.7); transition: background .16s, border-color .16s, transform .12s;
+  }
+  #panel button:hover { background: rgba(52,58,80,.85); border-color: rgba(196,184,246,.7); }
+  #panel button:active { transform: scale(.96); }
+  #panel button.on { background: rgba(86,78,150,.75); border-color: rgba(196,184,246,.85); }
+  #panel .sep { width: 1px; height: 20px; background: rgba(140,148,180,.3); margin: 0 2px; }
+  #panel label { display: flex; align-items: center; gap: 6px; color: rgba(180,186,205,.8); }
+  #panel input[type=range] { width: 92px; accent-color: #9a8cf0; }
+</style>
+</head>
+<body>
+<canvas id="stage"></canvas>
+<div id="scan"></div>
+<div id="hud">loading…</div>
+
+<div id="panel">
+  <button id="auto" class="on">AUTO</button>
+  <label>speed <input id="speed" type="range" min="0.2" max="4" step="0.1" value="1"><span id="speedVal">1.0×</span></label>
+  <span class="sep"></span>
+  <button data-fire="read">read</button>
+  <button data-fire="edit">edit</button>
+  <button data-fire="search">search</button>
+  <button data-fire="tool">tool</button>
+  <button data-fire="stream">stream</button>
+  <button data-fire="reply">reply</button>
+  <button data-fire="parallel">parallel</button>
+</div>
+
+<script type="module">
+import { createChord } from '../core/chord.js';
+import { createSimulator } from '../core/sim.js';
+
+const q = new URLSearchParams(location.search);
+const num = (k, d) => (q.has(k) ? Number(q.get(k)) : d);
+
+const canvas = document.getElementById('stage');
+const hud = document.getElementById('hud');
+const autoBtn = document.getElementById('auto');
+const speedInput = document.getElementById('speed');
+const speedVal = document.getElementById('speedVal');
+
+const core = createChord(canvas, {
+  params: {
+    bgAlpha: num('bg', 1),
+    glow: num('glow', 1),
+    camZoom: num('cam', 0.85),
+  },
+});
+
+const sim = createSimulator({
+  push: core.push,
+  pushBatch: core.pushBatch,
+  pulse: core.pulse,
+  note: core.note,
+});
+
+autoBtn.addEventListener('click', () => {
+  const next = !sim.isAuto();
+  sim.setAuto(next);
+  autoBtn.classList.toggle('on', next);
+});
+
+speedInput.addEventListener('input', () => {
+  const v = Number(speedInput.value);
+  sim.setSpeed(v);
+  speedVal.textContent = v.toFixed(1) + '×';
+});
+
+for (const button of document.querySelectorAll('[data-fire]')) {
+  button.addEventListener('click', () => {
+    sim.fire(button.dataset.fire);
+    core.pulse(0.3);
+  });
+}
+
+let last = performance.now();
+let acc = 0, frames = 0, fps = 0;
+
+function loop(now) {
+  const dt = Math.min(0.05, (now - last) / 1000);
+  last = now;
+  sim.tick(dt);
+  core.frame(dt);
+
+  acc += dt; frames++;
+  if (acc >= 0.4) {
+    fps = Math.round(frames / acc); frames = 0; acc = 0;
+    const s = core.stats();
+    const cam = core.camera();
+    const st = sim.getState();
+    hud.textContent =
+      `CHORD SIM · ${s.w}×${s.h} @${s.dpr}x · ${fps} fps · ${s.chords} chords\n` +
+      `beat=${s.beat} env=${s.env.toFixed(2)} activity=${s.activity.toFixed(2)}\n` +
+      `cam ${cam.phase} z=${cam.z.toFixed(3)}  ·  sim ${st.phase} turns=${st.finishedTurns}`;
+  }
+  requestAnimationFrame(loop);
+}
+
+new ResizeObserver(() => core.resize()).observe(canvas);
+
+window.core = core;
+window.sim = sim;
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>

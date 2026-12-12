@@ -1,0 +1,19 @@
+# dependencies
+node_modules/
+pnpm-lock.yaml
+package-lock.json
+
+# build artifacts of the preview server
+.scratch/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# local preview log
+*.log
+
+# packed releases / 打包产物
+*.tgz

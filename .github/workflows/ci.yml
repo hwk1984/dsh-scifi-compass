@@ -1,0 +1,37 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      # 这些脚本零依赖：不需要 pnpm install
+      - name: Syntax check
+        run: >
+          node --experimental-vm-modules scripts/check.mjs
+          client.js core/chord.js core/drive.js core/sim.js src/glue.js
+
+      - name: Unit tests (event mapping, bundle load, sim rhythm)
+        run: node scripts/test.mjs
+
+      - name: Frame smoke test
+        run: node scripts/smoke.mjs 30
+
+      - name: Idle form timing
+        run: node scripts/orb-test.mjs
+
+      # 产物必须与源码一致：改了 core/ 或 src/ 却忘记重新构建，这一步会失败
+      - name: Bundle is up to date
+        run: |
+          node scripts/build-client.mjs
+          git diff --exit-code -- client.js

@@ -1,0 +1,6 @@
+# dsh-scifi-compass — DSH bundle patch
+# 作为 bundle 被合入 profile 时，自动插入本插件行。
+# 服务器侧不做任何事，只保证插件行存在、配置可被补丁覆盖。
+- insert:
+    - id: scifi-compass
+      name: 'dsh-scifi-compass'
