@@ -27,7 +27,7 @@
           "source": {
             "type": "git",
             "url": "https://github.com/hwk1984/dsh-scifi-compass",
-            "commit": "bf796a770ccfc70a76c077ba7dad21546b0c615c"
+            "commit": "1f73fd99994a89056249af85d966c635ce5d9dd4"
           },
           "engines": {}
         }
