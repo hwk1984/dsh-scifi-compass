@@ -2,7 +2,7 @@
 
 `dsh-scifi-compass` — 科幻数据罗盘
 
-**English** | [中文](./README.zh.md)
+**English** | [中文](https://github.com/hwk1984/dsh-scifi-compass/blob/main/docs/README.zh.md)
 
 [![npm version](https://img.shields.io/npm/v/dsh-scifi-compass.svg)](https://www.npmjs.com/package/dsh-scifi-compass)
 [![license](https://img.shields.io/badge/license-PolyForm%20Noncommercial%201.0.0-informational.svg)](./LICENSE)
@@ -201,7 +201,7 @@ DSH appends the package to `dsh.profile.bundles` itself. Restart the desktop app
 
 ```bash
 npm pack
-dsh plugin --profile desktop add "./dsh-scifi-compass-0.1.1.tgz"
+dsh plugin --profile desktop add "./dsh-scifi-compass-<version>.tgz"
 ```
 
 ### Uninstall

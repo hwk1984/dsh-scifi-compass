@@ -3,6 +3,14 @@
 All notable changes to this project. Format follows [Keep a Changelog](https://keepachangelog.com/),
 versions follow [Semantic Versioning](https://semver.org/).
 
+## [0.1.3] — 2026-12-12
+
+Registry presentation only. 仅影响包页展示。
+
+- The npm package ships a single README (English) so the registry page opens in English; the Chinese
+  README moved to [`docs/README.zh.md`](./docs/README.zh.md) and stays in the repository.
+  npm 包只带英文 README（注册表会挑中文版展示，故把中文版移到 docs/），中文版仍留在仓库。
+
 ## [0.1.1] — 2026-12-12
 
 Packaging and documentation only; the rendered visuals are unchanged. 仅打包与文档更新，画面无变化。

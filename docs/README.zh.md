@@ -2,10 +2,10 @@
 
 `dsh-scifi-compass` — SCI-FI DATA COMPASS
 
-[English](./README.md) | **中文**
+[English](../README.md) | **中文**
 
 [![npm 版本](https://img.shields.io/npm/v/dsh-scifi-compass.svg)](https://www.npmjs.com/package/dsh-scifi-compass)
-[![许可](https://img.shields.io/badge/license-PolyForm%20Noncommercial%201.0.0-informational.svg)](./LICENSE)
+[![许可](https://img.shields.io/badge/license-PolyForm%20Noncommercial%201.0.0-informational.svg)](../LICENSE)
 
 一个由**实时会话驱动**的**科幻数据罗盘**，运行在 DeepSeek Harness（DSH）Web GUI 上。
 六类事件源围成一圈，每一次工具调用都变成一条可见的「输入 → 输出」弦；会话安静时，
@@ -18,7 +18,7 @@
 
 **安装：** `dsh plugin --profile desktop add dsh-scifi-compass` —— [npm](https://www.npmjs.com/package/dsh-scifi-compass)。
 
-![科幻数据罗盘运行画面](./docs/preview.gif)
+![科幻数据罗盘运行画面](./preview.gif)
 
 **在线试玩：** <https://hwk1984.github.io/dsh-scifi-compass/test/chord.html> —— 不用安装，浏览器里直接跑：
 打开 AUTO 让它自动模拟，拖速度滑杆，或手动点 `read / edit / search / tool / stream / reply / parallel`。
@@ -113,7 +113,7 @@ https://raw.githubusercontent.com/hwk1984/dsh-scifi-compass/main/docs/plugin-ind
 ```
 
 在 **设置 → 插件 → 插件索引** 里添加（或写进 plugin-market 的设置项）。索引文件见
-[`docs/plugin-index.json`](./docs/plugin-index.json)。
+[`docs/plugin-index.json`](./plugin-index.json)。
 
 ---
 
@@ -156,7 +156,7 @@ DSH 会自己把包追加进 `dsh.profile.bundles`；之后重启桌面端。
 
 ```bash
 npm pack
-dsh plugin --profile desktop add "./dsh-scifi-compass-0.1.1.tgz"
+dsh plugin --profile desktop add "./dsh-scifi-compass-<version>.tgz"
 ```
 
 ### 卸载
@@ -206,7 +206,7 @@ node scripts/make-preview.mjs          # 重新生成 docs/preview.svg
 
 **非商业用途免费；商业授权归作者所有。**
 
-- 按 **PolyForm Noncommercial License 1.0.0** 发布——完整正文见 [`LICENSE-POLYFORM.txt`](./LICENSE-POLYFORM.txt)，本项目声明见 [`LICENSE`](./LICENSE)。
+- 按 **PolyForm Noncommercial License 1.0.0** 发布——完整正文见 [`LICENSE-POLYFORM.txt`](../LICENSE-POLYFORM.txt)，本项目声明见 [`LICENSE`](../LICENSE)。
 - 非商业用途（个人学习、兴趣项目、研究、教学、个人娱乐）可以自由使用、修改与分享。
 - 任何商业用途都需要向作者单独取得许可：公司内部或代表公司使用、集成进商业产品或服务、接单或有偿项目、转售、广告推广。联系入口：<https://github.com/hwk1984/dsh-scifi-compass/issues>。
 - 灵感来源：
@@ -217,4 +217,4 @@ node scripts/make-preview.mjs          # 重新生成 docs/preview.svg
   - 监控摄像机的运动
   - **HALOFLUX**（作者 Ryder191，RYDER CODE / Ms MAIKEBAIs CAT）— <https://github.com/Ryder191/haloflux>
 
-完整声明见 [`NOTICE`](./NOTICE) 与 [`LICENSE`](./LICENSE)。
+完整声明见 [`NOTICE`](../NOTICE) 与 [`LICENSE`](../LICENSE)。
